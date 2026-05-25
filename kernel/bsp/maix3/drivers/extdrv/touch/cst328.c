@@ -239,6 +239,9 @@ int drv_touch_probe_cst328(struct drv_touch_dev* dev)
     uint8_t chip_id[4];
     int     ret;
 
+    reset(dev);
+    rt_thread_mdelay(50);
+
     // probe CST328
     dev->i2c.addr      = 0x1A;
     dev->i2c.reg_width = 1;
